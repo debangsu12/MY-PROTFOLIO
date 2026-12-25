@@ -212,6 +212,7 @@ export function ContactForm() {
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
   const buildBriefText = () =>
@@ -227,9 +228,22 @@ export function ContactForm() {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!name.trim() || !email.trim() || !subject.trim() || !message.trim()) return;
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedSubject = subject.trim();
+    const trimmedMessage = message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedSubject || !trimmedMessage) {
+      setError('Please fill in all fields before sending.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmedEmail)) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+    setError('');
     const mailSubject = encodeURIComponent(
-      `${subject.trim()} — ${name.trim()}`
+      `${trimmedSubject} — ${trimmedName}`
     );
     const mailBody = encodeURIComponent(buildBriefText());
     window.location.href = `mailto:${PORTFOLIO_TEXT.contact.email}?subject=${mailSubject}&body=${mailBody}`;
@@ -292,6 +306,7 @@ export function ContactForm() {
             id="contact-name"
             type="text"
             required
+            maxLength={100}
             autoComplete="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -307,6 +322,7 @@ export function ContactForm() {
             id="contact-email"
             type="email"
             required
+            maxLength={150}
             autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -324,6 +340,7 @@ export function ContactForm() {
           id="contact-subject"
           type="text"
           required
+          maxLength={150}
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
           placeholder="Video editing, branding, 3D visuals, or collaboration"
@@ -339,12 +356,19 @@ export function ContactForm() {
           id="contact-message"
           rows={4}
           required
+          maxLength={2000}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Share your idea, project scope, or preferred timeline."
           className="w-full resize-y border border-rule-dark bg-ink px-3.5 py-2.5 text-sm text-paper placeholder:text-paper/35 focus:border-amber-bright focus:outline-none"
         />
       </div>
+
+      {error && (
+        <p role="alert" className="mt-3 text-xs font-medium text-amber-bright">
+          {error}
+        </p>
+      )}
 
       <p className="mt-3 text-xs leading-relaxed text-paper/55">
         Only these details are used to draft an email in your mail app—nothing is stored or

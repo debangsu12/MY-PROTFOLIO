@@ -457,6 +457,8 @@ export function SelectedWorks({onInspectMedia}: SelectedWorksProps) {
                         src={`https://www.youtube-nocookie.com/embed/${item.youtubeId}?autoplay=1&rel=0`}
                         title={item.title}
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
+                        referrerPolicy="strict-origin-when-cross-origin"
                         allowFullScreen
                         className="h-full w-full border-0"
                       />
@@ -475,6 +477,10 @@ export function SelectedWorks({onInspectMedia}: SelectedWorksProps) {
                           <img
                             src={`https://img.youtube.com/vi/${item.youtubeId}/hqdefault.jpg`}
                             alt={item.title}
+                            width={480}
+                            height={360}
+                            loading="lazy"
+                            decoding="async"
                             referrerPolicy="no-referrer"
                             onError={() =>
                               setThumbErrors((prev) => ({...prev, [item.id]: true}))

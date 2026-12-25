@@ -10,6 +10,8 @@ import {ChapterNav} from './components/ChapterNav';
 import {Reveal} from './components/Reveal';
 import {LazySection} from './components/LazySection';
 import {HeroStaticShell} from './components/hero3d/HeroStaticShell';
+import {QualityControl} from './components/QualityControl';
+import {VideoLinksList} from './components/VideoLinksList';
 import {
   LiteAcademicJourneyExperience,
   LiteBrainThoughtJourney,
@@ -23,8 +25,8 @@ import {
   useParallax,
 } from './components/StoryPlates';
 import {ContactForm, CopyEmailButton, ImageLightbox, LegalModal} from './components/Overlays';
-import {PORTFOLIO_TEXT, STORY_MEDIA, type StoryMedia} from './data/portfolioContent';
-import {startQualityWatchdog, useQualityTier} from './utils/quality';
+import {LAST_UPDATED, PORTFOLIO_TEXT, STORY_MEDIA, type StoryMedia} from './data/portfolioContent';
+import {pickStoryImageSrc, startQualityWatchdog, useQualityTier} from './utils/quality';
 
 // Heavy interactive sections are strictly code-split and downloaded only when needed
 const Hero3DExperience = lazy(() =>
@@ -56,19 +58,20 @@ const FaqThinkingFinale = lazy(() =>
 
 export default function App() {
   const qualityTier = useQualityTier();
-  const isLite = qualityTier === 'lite';
+  const isLow = qualityTier === 'low' || qualityTier === 'verylow';
+  const isHigh = qualityTier === 'high';
   const [hero3dReady, setHero3dReady] = useState(false);
   const [lightboxMedia, setLightboxMedia] = useState<StoryMedia | null>(null);
   const [legalModal, setLegalModal] = useState<'terms' | 'privacy' | null>(null);
-  const {ref: horizonParallaxRef, offset: horizonOffset} = useParallax(isLite ? 0 : 28);
+  const {ref: horizonParallaxRef, offset: horizonOffset} = useParallax(isHigh ? 28 : 0);
 
   useEffect(() => {
     startQualityWatchdog();
   }, []);
 
-  // Defer loading Three.js / Hero3D until after first paint on medium/high devices
+  // Load Three.js / Hero3D ONLY on High quality after first paint
   useEffect(() => {
-    if (isLite) {
+    if (!isHigh) {
       setHero3dReady(false);
       return;
     }
@@ -92,7 +95,7 @@ export default function App() {
       cancelled = true;
       win.clearTimeout(timer);
     };
-  }, [isLite]);
+  }, [isHigh]);
 
   return (
     <div className="min-h-screen bg-paper text-ink">
@@ -100,8 +103,8 @@ export default function App() {
       <ChapterNav />
 
       <main>
-        {/* Interactive 3D Geodesic Crystal Hero on medium/high; instant static shell on first paint & lite tier */}
-        {!isLite && hero3dReady ? (
+        {/* Interactive 3D Geodesic Crystal Hero ONLY on High; static shell on first paint, Medium & Low */}
+        {isHigh && hero3dReady ? (
           <Suspense fallback={<HeroStaticShell />}>
             <Hero3DExperience />
           </Suspense>
@@ -155,7 +158,7 @@ export default function App() {
         </section>
 
         {/* Chapter 3: My Expertise & Responsibilities */}
-        {isLite ? (
+        {isLow ? (
           <div className="cv-auto">
             <LiteExpertiseDisciplines />
           </div>
@@ -191,29 +194,35 @@ export default function App() {
           </div>
         </section>
 
-        {/* Chapter 4b: Filterable Selected Works Gallery (lazy-loaded on scroll near) */}
-        <LazySection
-          minHeight="520px"
-          className="cv-auto"
-          fallback={
-            <section id="works" className="border-b border-rule bg-paper-warm scroll-mt-16">
-              <div className="mx-auto max-w-6xl px-6 py-20 lg:px-10 lg:py-28">
-                <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-[2rem]">
-                  Selected Works
-                </h2>
-                <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-muted">
-                  A filterable gallery ready for your videos, thumbnails, retouched photos, and 3D renders.
-                </p>
-              </div>
-            </section>
-          }
-        >
-          <SelectedWorks onInspectMedia={setLightboxMedia} />
-        </LazySection>
+        {/* Chapter 4b: Selected Works — video links only on Low; full galleries on Medium/High */}
+        {isLow ? (
+          <div className="cv-auto">
+            <VideoLinksList />
+          </div>
+        ) : (
+          <LazySection
+            minHeight="520px"
+            className="cv-auto"
+            fallback={
+              <section id="works" className="border-b border-rule bg-paper-warm scroll-mt-16">
+                <div className="mx-auto max-w-6xl px-6 py-20 lg:px-10 lg:py-28">
+                  <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-[2rem]">
+                    Selected Works
+                  </h2>
+                  <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-muted">
+                    A filterable gallery ready for your videos, thumbnails, retouched photos, and 3D renders.
+                  </p>
+                </div>
+              </section>
+            }
+          >
+            <SelectedWorks onInspectMedia={setLightboxMedia} />
+          </LazySection>
+        )}
 
         {/* Chapter 5: My Creative Workflow & Concept & Discovery (Pages 7–8) */}
         <section id="workflow" className="cv-auto border-b border-rule bg-paper scroll-mt-16">
-          {isLite ? (
+          {isLow ? (
             <LitePortraitWordReveal />
           ) : (
             <LazySection fallback={<LitePortraitWordReveal />} minHeight="420px">
@@ -249,7 +258,7 @@ export default function App() {
             </div>
           </div>
 
-          {isLite ? (
+          {isLow ? (
             <LiteBrainThoughtJourney />
           ) : (
             <LazySection fallback={<LiteBrainThoughtJourney />} minHeight="380px">
@@ -260,7 +269,7 @@ export default function App() {
 
         {/* Chapter 6: My Academic Journey (Pages 10–11) */}
         <section id="academics" className="cv-auto border-b border-rule bg-[#faf5ec] scroll-mt-16">
-          {isLite ? (
+          {isLow ? (
             <LiteAcademicJourneyExperience />
           ) : (
             <LazySection fallback={<LiteAcademicJourneyExperience />} minHeight="480px">
@@ -303,16 +312,20 @@ export default function App() {
             >
               <div
                 style={
-                  isLite
-                    ? undefined
-                    : {transform: `translate3d(0, ${horizonOffset}px, 0) scale(1.12)`}
+                  isHigh
+                    ? {transform: `translate3d(0, ${horizonOffset}px, 0) scale(1.12)`}
+                    : undefined
                 }
                 className="h-full w-full will-change-transform"
               >
                 <img
-                  src="/assets/story/road-ahead-horizon-1600.webp"
-                  srcSet="/assets/story/road-ahead-horizon-800.webp 800w, /assets/story/road-ahead-horizon-1600.webp 1600w"
-                  sizes="100vw"
+                  src={pickStoryImageSrc('/assets/story/road-ahead-horizon', qualityTier)}
+                  srcSet={
+                    isLow
+                      ? undefined
+                      : '/assets/story/road-ahead-horizon-400.webp 400w, /assets/story/road-ahead-horizon-800.webp 800w, /assets/story/road-ahead-horizon-1600.webp 1376w'
+                  }
+                  sizes={isLow ? undefined : '100vw'}
                   width={1600}
                   height={900}
                   alt={STORY_MEDIA.roadAheadHorizon.alt}
@@ -382,7 +395,7 @@ export default function App() {
 
       {/* Footer — Find Me scroll-driven deep-space zoom, followed by Contact & FAQs */}
       <footer className="bg-[#f7f7f5] text-ink">
-        {isLite ? (
+        {isLow ? (
           <div className="cv-auto">
             <LiteFindMeSpaceZoom />
           </div>
@@ -417,23 +430,13 @@ export default function App() {
                 <div className="space-y-6 border-t border-rule-dark pt-8">
                   <div className="flex flex-wrap items-center gap-3">
                     <a
-                      href={PORTFOLIO_TEXT.contact.instagramUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href={`mailto:${PORTFOLIO_TEXT.contact.email}`}
                       className="inline-flex items-center gap-2 border border-paper/30 px-5 py-2.5 text-xs font-semibold tracking-wide text-paper whitespace-nowrap shrink-0 transition-colors hover:border-amber-bright hover:text-amber-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-bright"
                     >
-                      <span>{PORTFOLIO_TEXT.contact.instagramLabel}</span>
+                      <span>{PORTFOLIO_TEXT.contact.email}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                     <CopyEmailButton email={PORTFOLIO_TEXT.contact.email} />
-                  </div>
-                  <div>
-                    <a
-                      href={`mailto:${PORTFOLIO_TEXT.contact.email}`}
-                      className="inline-flex items-center gap-1.5 text-sm text-paper/80 underline decoration-paper/30 underline-offset-4 transition-colors hover:text-amber-bright hover:decoration-amber-bright"
-                    >
-                      <span>{PORTFOLIO_TEXT.contact.email}</span>
-                    </a>
                   </div>
                 </div>
               </Reveal>
@@ -447,7 +450,7 @@ export default function App() {
 
         {/* Chapter 11: Animated FAQ Thinking Map & Thank You Fireworks Finale */}
         <section id="faqs" className="cv-auto border-b border-rule bg-[#faf3e6] scroll-mt-16">
-          {isLite ? (
+          {isLow ? (
             <LiteFaqThinkingFinale />
           ) : (
             <LazySection fallback={<LiteFaqThinkingFinale />} minHeight="520px">
@@ -475,7 +478,14 @@ export default function App() {
             >
               {PORTFOLIO_TEXT.legalLinks.privacy}
             </button>
+            <span aria-hidden="true" className="text-ink/25">
+              ·
+            </span>
+            <QualityControl id="quality-select-footer" />
           </div>
+          <p className="mt-4 font-mono text-[11px] text-slate-muted">
+            Last updated: {LAST_UPDATED}
+          </p>
         </div>
       </footer>
 

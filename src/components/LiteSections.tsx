@@ -1,6 +1,7 @@
 import {useState} from 'react';
-import {ArrowUpRight, ChevronDown} from 'lucide-react';
+import {ChevronDown} from 'lucide-react';
 import {PORTFOLIO_TEXT} from '../data/portfolioContent';
+import {pickStoryImageSrc, useQualityTier} from '../utils/quality';
 import {Reveal} from './Reveal';
 
 const LITE_DISCIPLINES = [
@@ -134,14 +135,21 @@ export function LiteExpertiseDisciplines() {
 }
 
 export function LitePortraitWordReveal() {
+  const tier = useQualityTier();
+  const src = pickStoryImageSrc('/assets/story/portrait-halo', tier);
+
   return (
     <div className="border-b border-rule bg-[#fbf4ea] px-6 py-16 text-center lg:px-10 lg:py-20">
       <Reveal className="mx-auto max-w-2xl">
         <div className="mx-auto h-52 w-52 overflow-hidden rounded-full border border-[#d6c9b8] bg-[#141414] sm:h-64 sm:w-64">
           <img
-            src="/assets/story/portrait-halo-400.webp"
-            srcSet="/assets/story/portrait-halo-400.webp 400w, /assets/story/portrait-halo-800.webp 800w"
-            sizes="(max-width: 640px) 208px, 256px"
+            src={src}
+            srcSet={
+              tier === 'low' || tier === 'verylow'
+                ? undefined
+                : '/assets/story/portrait-halo-400.webp 400w, /assets/story/portrait-halo-800.webp 800w, /assets/story/portrait-halo-1600.webp 1254w'
+            }
+            sizes={tier === 'low' || tier === 'verylow' ? undefined : '(max-width: 640px) 208px, 256px'}
             width={400}
             height={400}
             loading="lazy"
@@ -201,7 +209,7 @@ export function LiteBrainThoughtJourney() {
 const LITE_ACADEMIC_SCENES = [
   {
     color: '#b86f18',
-    text: 'I am currently pursuing my Class 11 education at Valley View School, Jamshedpur, in the Science stream with Physics, Chemistry, and Mathematics (PCM), while preparing for the JEE Main examination. My academic journey is an important part of my personal and intellectual development, shaping the way I approach challenges, analyse information, and understand the world around me.',
+    text: 'In the 2026–27 academic year, I am pursuing my Class 11 education at Valley View School, Jamshedpur, in the Science stream with Physics, Chemistry, Mathematics, and Computer Science (PCMC), while preparing for the JEE Main examination. My academic journey is an important part of my personal and intellectual development, shaping the way I approach challenges, analyse information, and understand the world around me.',
   },
   {
     color: '#1964c8',
@@ -286,13 +294,10 @@ export function LiteFindMeSpaceZoom() {
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <a
-            href={PORTFOLIO_TEXT.contact.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 border border-paper/30 px-5 py-2.5 text-xs font-semibold tracking-wide text-paper transition-colors hover:border-amber-bright hover:text-amber-bright"
+            href={`mailto:${PORTFOLIO_TEXT.contact.email}`}
+            className="inline-flex items-center gap-2 border border-paper/30 px-5 py-2.5 text-xs font-semibold tracking-wide text-paper transition-colors hover:border-amber-bright hover:text-amber-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-bright"
           >
-            <span>{PORTFOLIO_TEXT.contact.instagramLabel}</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{PORTFOLIO_TEXT.contact.email}</span>
           </a>
         </div>
       </Reveal>
@@ -303,12 +308,12 @@ export function LiteFindMeSpaceZoom() {
 const LITE_FAQS = [
   {
     q: 'Q1. Who are you and what do you do?',
-    a: "I'm Debangsu Chakraborty, a Class 11 student from Jamshedpur. I work in video editing, graphic design, photo retouching, 3D modelling and YouTube content strategy, and I'm also exploring programming and technology.",
+    a: "I'm Debangsu Chakraborty, a student from Jamshedpur (Class 11, 2026–27). I work in video editing, graphic design, photo retouching, 3D modelling and YouTube content strategy, and I'm also exploring programming and technology.",
     accent: '#c94a38',
   },
   {
     q: 'Q2. Are you a student or a professional?',
-    a: "Both. I'm a student first, studying Science (PCMC) at Valley View School and preparing for JEE Main. I do creative work alongside my studies and I'm still learning and growing.",
+    a: "Both. I'm a student first, studying Science (PCMC) at Valley View School (2026–27) and preparing for JEE Main. I do creative work alongside my studies and I'm still learning and growing.",
     accent: '#4349a8',
   },
   {
@@ -337,7 +342,7 @@ const LITE_FAQS = [
     accent: '#0f8375',
   },
   {
-    q: 'Q8. What are you learning right now?',
+    q: 'Q8. What are you learning (as of 2026)?',
     a: 'Programming and software development, alongside advanced 3D, design and my school subjects. I like understanding how digital tools work, not only using them.',
     accent: '#4349a8',
   },

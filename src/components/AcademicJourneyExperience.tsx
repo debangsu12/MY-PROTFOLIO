@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 const HEADING = 'MY ACADEMIC JOURNEY';
 
 const SCENE_TEXTS = [
-  'I am currently pursuing my Class 11 education at Valley View School, Jamshedpur, in the Science stream with Physics, Chemistry, and Mathematics (PCM), while preparing for the JEE Main examination. My academic journey is an important part of my personal and intellectual development, shaping the way I approach challenges, analyse information, and understand the world around me.',
+  'In the 2026–27 academic year, I am pursuing my Class 11 education at Valley View School, Jamshedpur, in the Science stream with Physics, Chemistry, Mathematics, and Computer Science (PCMC), while preparing for the JEE Main examination. My academic journey is an important part of my personal and intellectual development, shaping the way I approach challenges, analyse information, and understand the world around me.',
   'Studying Physics introduces me to the fundamental principles governing the physical world, encouraging logical reasoning, observation, and an understanding of how things work.',
   'Chemistry develops my ability to examine processes, recognise patterns, and understand the relationships between different elements and their interactions.',
   'Mathematics strengthens my analytical thinking, problem-solving abilities, and capacity to approach complex situations through structured reasoning and precision. Preparing for JEE Main further challenges me to develop conceptual clarity, consistency, disciplined learning, and the ability to apply theoretical knowledge to unfamiliar problems.',

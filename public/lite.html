@@ -4,7 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Debangsu Chakraborty — The World Behind My Creative Mind (Light)</title>
-    <meta name="description" content="A Journey of Learning, Creativity & Innovation. Portfolio of Debangsu Chakraborty — science student, multimedia specialist, and aspiring software developer from Jamshedpur." />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="description" content="A Journey of Learning, Creativity & Innovation. Portfolio of Debangsu Chakraborty — science student (Class 11, 2026–27), multimedia creator, and aspiring software developer from Jamshedpur." />
+    <meta property="og:title" content="Debangsu Chakraborty — The World Behind My Creative Mind" />
+    <meta property="og:description" content="A Journey of Learning, Creativity & Innovation. Video editing, graphic design, photo retouching, 3D modelling, and YouTube content strategy." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content="https://debangsu-portfolio.web.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Debangsu Chakraborty, video editor, graphic designer and 3D artist from Jamshedpur" />
+    <meta name="twitter:image" content="https://debangsu-portfolio.web.app/og-image.jpg" />
     <style>
       *{box-sizing:border-box}
       body{margin:0;background:#F7F7F5;color:#0F1115;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.68;-webkit-text-size-adjust:100%}
@@ -14,6 +27,9 @@
       .topbar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem}
       .topbar a{color:#E5A243;text-decoration:none;font-weight:600}
       .topbar a:hover,.topbar a:focus{text-decoration:underline}
+      .brand{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap}
+      .brand-logo{width:28px;height:28px;display:block;flex-shrink:0}
+      @media (min-width:640px){.brand-logo{width:32px;height:32px}}
       .nav-links{display:flex;flex-wrap:wrap;gap:.85rem}
       .hero{background:#0F1115;color:#F7F7F5;padding:3rem 0 2.75rem;border-bottom:1px solid #252A34}
       .kicker{color:#B86F18;font:500 .72rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .5rem}
@@ -40,6 +56,12 @@
       .nums{list-style:none;padding:0;margin:1rem 0;border-top:1px solid #DEDED8}
       .nums li{display:flex;gap:1rem;padding:.75rem 0;border-bottom:1px solid #DEDED8}
       .num-id{color:#525866;font:400 .78rem/1.6 ui-monospace,monospace;flex-shrink:0}
+      .vid-list{list-style:none;padding:0;margin:1rem 0;border-top:1px solid #DEDED8;background:#FFFFFF}
+      .vid-list li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;padding:.7rem .9rem;border-bottom:1px solid #DEDED8}
+      .vid-title{font-weight:600;color:#0F1115;display:block;font-size:.92rem}
+      .vid-plat{font:400 .72rem/1.4 ui-monospace,monospace;color:#525866}
+      .watch{display:inline-block;padding:.38rem .85rem;font-size:.78rem;font-weight:600;text-decoration:none;border:1px solid #0F1115;color:#0F1115}
+      .watch:hover,.watch:focus{background:#B86F18;border-color:#B86F18;color:#FFFFFF}
       .portrait-row{display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid #DEDED8}
       .portrait{width:140px;height:140px;border-radius:9999px;object-fit:cover;object-position:top;border:1px solid #DEDED8;background:#141414;flex-shrink:0}
       blockquote{margin:1.5rem 0 0;padding:.6rem 0 .6rem 1rem;border-left:3px solid #B86F18;font-weight:600;letter-spacing:.02em}
@@ -55,14 +77,15 @@
   <body>
     <header class="topbar">
       <div class="wrap">
-        <a href="/">Debangsu Chakraborty</a>
+        <a class="brand" href="/?quality=medium"><img class="brand-logo" src="/logo-96.webp" srcset="/logo-96.webp 1x, /logo-192.webp 2x" alt="" width="32" height="32" loading="eager" /><span>Debangsu Chakraborty</span></a>
         <nav class="nav-links" aria-label="Page sections">
           <a href="#identity">Identity</a>
           <a href="#expertise">Expertise</a>
+          <a href="#works">Works</a>
           <a href="#academics">Academics</a>
           <a href="#contact">Contact</a>
           <a href="#faqs">FAQs</a>
-          <a href="/">Full version</a>
+          <a href="/?quality=medium">Full version</a>
         </nav>
       </div>
     </header>
@@ -75,12 +98,12 @@
         <div class="actions">
           <a class="btn" href="#contact">Let's Talk</a>
           <a class="btn-outline" href="#identity">Explore</a>
-          <a class="btn-outline" href="/">Full version</a>
+          <a class="btn-outline" href="/?quality=medium">Full version</a>
         </div>
         <div class="hero-box">
           <h2>MULTIPLE SKILLS. ONE CREATIVE MIND.</h2>
-          <p class="sub sub-light">SCIENCE STUDENT. MULTIMEDIA SPECIALIST.</p>
-          <p>I'm a Class 11 student who builds things, from edited videos and designs to 3D models and, soon, software. I believe good work comes from learning patiently, paying attention to detail, and never treating a finished project as the end of the lesson.</p>
+          <p class="sub sub-light">SCIENCE STUDENT. MULTIMEDIA CREATOR.</p>
+          <p>In the 2026–27 academic year, I'm a Class 11 student who builds things, from edited videos and designs to 3D models and, soon, software. I believe good work comes from learning patiently, paying attention to detail, and never treating a finished project as the end of the lesson.</p>
         </div>
       </div>
     </div>
@@ -96,7 +119,7 @@
           <h2>THE CREATIVE IDENTITY</h2>
           <p class="sub">ONE MIND, MANY MEDIUMS</p>
           <p>I'm Debangsu Chakraborty, a creative individual from Jamshedpur, driven by a passion for visual storytelling, digital creativity, and technology. My journey brings together multiple disciplines, including video editing, graphic design, photo retouching, 3D modelling and animation, each offering a different way to explore ideas and express imagination. I enjoy transforming ordinary concepts into engaging visual experiences, whether through carefully crafted video sequences, distinctive graphic compositions, detailed image enhancements, or imaginative 3D creations. For me, these skills are not isolated abilities; they complement and strengthen one another, allowing me to approach creative challenges from different perspectives and bring ideas to life with greater depth and originality.</p>
-          <p>Beyond the creative field, I have a strong interest in computers, programming, software development, and emerging technologies. I enjoy discovering new tools, understanding how digital systems work, experimenting with innovative possibilities, and continuously expanding my knowledge. I believe creativity and technology have tremendous potential when brought together, and that belief motivates me to keep learning, exploring, and developing new capabilities. As I continue my academic journey alongside my creative pursuits, my goal is to build a broader understanding of the digital world and create meaningful work that reflects curiosity, imagination, technical growth, and a constant desire to improve</p>
+          <p>Beyond the creative field, I have a strong interest in computers, programming, software development, and emerging technologies. I enjoy discovering new tools, understanding how digital systems work, experimenting with innovative possibilities, and continuously expanding my knowledge. I believe creativity and technology have tremendous potential when brought together, and that belief motivates me to keep learning, exploring, and developing new capabilities. As I continue my academic journey alongside my creative pursuits, my goal is to build a broader understanding of the digital world and create meaningful work that reflects curiosity, imagination, technical growth, and a constant desire to improve.</p>
         </div>
       </section>
 
@@ -107,7 +130,7 @@
           <p class="sub">WHAT I TAKE OWNERSHIP OF</p>
           <p>From the first cut of raw footage to the final thumbnail, I take responsibility for shaping every visual element that contributes to a piece of digital content. My approach goes beyond simply editing clips or creating graphics; it involves understanding the purpose behind each project, developing a clear visual direction, and paying attention to every detail throughout the creative process. Whether I am refining video sequences, enhancing photographs, designing compelling thumbnails, developing visual identities, or experimenting with 3D elements, I focus on maintaining consistency, quality, and a strong sense of visual storytelling. I believe every creative decision has a purpose, and I aim to approach each project with care, accountability, and a commitment to delivering work that communicates its intended message effectively.</p>
           <ul class="list">
-            <li>VIDEO EDITING &amp; POST-PRODUCTION:</li>
+            <li>VIDEO EDITING &amp; POST-PRODUCTION</li>
             <li>GRAPHIC DESIGN &amp; BRANDING</li>
             <li>PHOTO EDITING &amp; RETOUCHING</li>
             <li>3D MODELLING &amp; ANIMATION</li>
@@ -122,6 +145,49 @@
           <p class="sub sub-light">WHERE DESIGN, MOTION AND TECHNOLOGY MEET</p>
           <p>I don't see editing, design and 3D as separate boxes. Moving between them helps me solve problems from more than one angle, and it keeps my work from looking repetitive.</p>
           <p class="italic">Visual Storytelling · Creative Direction · Digital Multimedia · Technology Exploration</p>
+        </div>
+      </section>
+
+      <section id="works" class="warm">
+        <div class="wrap">
+          <h2>Selected Works</h2>
+          <p class="sub">VIDEO LINKS ONLY</p>
+          <p>Nothing loads until you tap Watch. Each link opens directly on its platform in a new tab.</p>
+
+          <h3>Video Edits &amp; Reels (24)</h3>
+          <ul class="vid-list">
+            <li><div><span class="vid-title">Featured Video Edit</span><span class="vid-plat">YouTube</span></div><a class="watch" href="https://youtu.be/805-kFfgz_c" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">YouTube Live Stream</span><span class="vid-plat">YouTube</span></div><a class="watch" href="https://www.youtube.com/live/sL0A6Aw29SY" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">YouTube Short 01</span><span class="vid-plat">YouTube Short</span></div><a class="watch" href="https://youtube.com/shorts/2sTok2FrEhs" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">YouTube Short 02</span><span class="vid-plat">YouTube Short</span></div><a class="watch" href="https://youtube.com/shorts/A0AVxDmugxg" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">YouTube Short 03</span><span class="vid-plat">YouTube Short</span></div><a class="watch" href="https://youtube.com/shorts/gB_whR9OQOk" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">YouTube Short 04</span><span class="vid-plat">YouTube Short</span></div><a class="watch" href="https://youtube.com/shorts/dJaDupwQ5zY" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">YouTube Short 05</span><span class="vid-plat">YouTube Short</span></div><a class="watch" href="https://youtube.com/shorts/dBxxlHAYkbg" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">YouTube Short 06</span><span class="vid-plat">YouTube Short</span></div><a class="watch" href="https://youtube.com/shorts/fkfdPkoubtw" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">YouTube Short 07</span><span class="vid-plat">YouTube Short</span></div><a class="watch" href="https://youtube.com/shorts/S8jA8Dlb9tU" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">YouTube Short 08</span><span class="vid-plat">YouTube Short</span></div><a class="watch" href="https://youtube.com/shorts/fehXqfYKkIo" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">YouTube Short 09</span><span class="vid-plat">YouTube Short</span></div><a class="watch" href="https://youtube.com/shorts/L89cCh3tACQ" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">YouTube Short 10</span><span class="vid-plat">YouTube Short</span></div><a class="watch" href="https://youtube.com/shorts/akGls07iuaA" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">YouTube Short 11</span><span class="vid-plat">YouTube Short</span></div><a class="watch" href="https://youtube.com/shorts/52r6ySMKP2o" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">YouTube Short 12</span><span class="vid-plat">YouTube Short</span></div><a class="watch" href="https://youtube.com/shorts/qc2lQaVaJW0" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">YouTube Short 13</span><span class="vid-plat">YouTube Short</span></div><a class="watch" href="https://youtube.com/shorts/80SSry14sE0" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">YouTube Short 14</span><span class="vid-plat">YouTube Short</span></div><a class="watch" href="https://youtube.com/shorts/gyB6Gb4GmFw" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">Instagram Reel 01</span><span class="vid-plat">Instagram Reel</span></div><a class="watch" href="https://www.instagram.com/reel/DVs3OL_k4y7/" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">Instagram Reel 02</span><span class="vid-plat">Instagram Reel</span></div><a class="watch" href="https://www.instagram.com/reel/DVs2K9BDNCy/" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">Instagram Reel 03</span><span class="vid-plat">Instagram Reel</span></div><a class="watch" href="https://www.instagram.com/reel/DVuyx6ajA0A/" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">Instagram Reel 04</span><span class="vid-plat">Instagram Reel</span></div><a class="watch" href="https://www.instagram.com/reel/DVxXBGSjDW0/" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">Instagram Reel 05</span><span class="vid-plat">Instagram Reel</span></div><a class="watch" href="https://www.instagram.com/reel/DXEJxQHzifi/" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">Instagram Reel 06</span><span class="vid-plat">Instagram Reel</span></div><a class="watch" href="https://www.instagram.com/reel/DXICUcrtQ_f/" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">Instagram Reel 07</span><span class="vid-plat">Instagram Reel</span></div><a class="watch" href="https://www.instagram.com/reel/DXa6PVCzTeC/" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">Instagram Reel 08</span><span class="vid-plat">Instagram Reel</span></div><a class="watch" href="https://www.instagram.com/reel/DXdfmTtNCpP/" target="_blank" rel="noopener noreferrer">Watch</a></li>
+          </ul>
+
+          <h3>YouTube Strategy &amp; Videos (3)</h3>
+          <ul class="vid-list">
+            <li><div><span class="vid-title">YouTube Strategy 01</span><span class="vid-plat">YouTube</span></div><a class="watch" href="https://youtu.be/XJzsr8Rsn-A" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">YouTube Strategy 02</span><span class="vid-plat">YouTube</span></div><a class="watch" href="https://youtu.be/nlobtD8TGRk" target="_blank" rel="noopener noreferrer">Watch</a></li>
+            <li><div><span class="vid-title">YouTube Strategy 03</span><span class="vid-plat">YouTube</span></div><a class="watch" href="https://youtu.be/BKy28bOZMcI" target="_blank" rel="noopener noreferrer">Watch</a></li>
+          </ul>
         </div>
       </section>
 
@@ -148,7 +214,7 @@
         <div class="wrap">
           <p class="kicker">04.</p>
           <h2>MY ACADEMIC JOURNEY</h2>
-          <p>I am currently pursuing my Class 11 education at Valley View School, Jamshedpur, in the Science stream with Physics, Chemistry, and Mathematics (PCM), while preparing for the JEE Main examination. My academic journey is an important part of my personal and intellectual development, shaping the way I approach challenges, analyse information, and understand the world around me. Studying Physics introduces me to the fundamental principles governing the physical world, encouraging logical reasoning, observation, and an understanding of how things work. Chemistry develops my ability to examine processes, recognise patterns, and understand the relationships between different elements and their interactions. Mathematics strengthens my analytical thinking, problem-solving abilities, and capacity to approach complex situations through structured reasoning and precision. Preparing for JEE Main further challenges me to develop conceptual clarity, consistency, disciplined learning, and the ability to apply theoretical knowledge to unfamiliar problems. Beyond examinations and academic objectives, I see these subjects as valuable foundations for developing a scientific mindset. The principles I encounter in science often influence how I approach my creative and technical interests. Whether I am planning a visual composition, experimenting with 3D modelling, exploring programming, understanding software, or working through a technical challenge, I try to combine imagination with logical thinking and structured problem-solving.</p>
+          <p>In the 2026–27 academic year, I am pursuing my Class 11 education at Valley View School, Jamshedpur, in the Science stream with Physics, Chemistry, Mathematics, and Computer Science (PCMC), while preparing for the JEE Main examination. My academic journey is an important part of my personal and intellectual development, shaping the way I approach challenges, analyse information, and understand the world around me. Studying Physics introduces me to the fundamental principles governing the physical world, encouraging logical reasoning, observation, and an understanding of how things work. Chemistry develops my ability to examine processes, recognise patterns, and understand the relationships between different elements and their interactions. Mathematics strengthens my analytical thinking, problem-solving abilities, and capacity to approach complex situations through structured reasoning and precision. Preparing for JEE Main further challenges me to develop conceptual clarity, consistency, disciplined learning, and the ability to apply theoretical knowledge to unfamiliar problems. Beyond examinations and academic objectives, I see these subjects as valuable foundations for developing a scientific mindset. The principles I encounter in science often influence how I approach my creative and technical interests. Whether I am planning a visual composition, experimenting with 3D modelling, exploring programming, understanding software, or working through a technical challenge, I try to combine imagination with logical thinking and structured problem-solving.</p>
           <p>I believe that creativity and analytical reasoning are not opposing abilities; they are complementary ways of understanding and shaping ideas. My education continues to strengthen the logical foundation behind my curiosity, while my independent creative pursuits give me opportunities to apply that curiosity in practical and imaginative ways. As I progress through school, my aim is to build a strong academic foundation while continuing to explore technology, digital creativity, and software development. For me, learning is not limited to a classroom or a particular subject—it is an ongoing process of questioning, understanding, experimenting, and discovering new possibilities.</p>
         </div>
       </section>
@@ -177,11 +243,11 @@
           <p class="italic-dark">I don't measure my journey in followers or fame. I measure it in what I'm learning, what I'm building, and how many directions I'm growing in.</p>
           <h3>A FEW THINGS THAT DEFINE MY JOURNEY</h3>
           <ul class="nums">
-            <li><span class="num-id">01</span><span>CLASS 11 :- VALLEY VIEW SCHOOL</span></li>
-            <li><span class="num-id">02</span><span>JEE Main :- The exam I'm preparing for</span></li>
-            <li><span class="num-id">03</span><span>5+ disciplines Video, design, photo, 3D, content strategy</span></li>
-            <li><span class="num-id">04</span><span>1 tool I know well PREMIER PRO</span></li>
-            <li><span class="num-id">05</span><span>Always learning Programming and emerging tech</span></li>
+            <li><span class="num-id">01</span><span>Class 11 (2026–27) — Valley View School</span></li>
+            <li><span class="num-id">02</span><span>JEE Main — Exam preparation (as of 2026)</span></li>
+            <li><span class="num-id">03</span><span>5+ disciplines — Video, design, photo, 3D, content strategy</span></li>
+            <li><span class="num-id">04</span><span>1 tool I know well — Premiere Pro</span></li>
+            <li><span class="num-id">05</span><span>Always learning — Programming and emerging tech</span></li>
           </ul>
         </div>
       </section>
@@ -202,10 +268,9 @@
           <h2>LET'S CREATE SOMETHING MEANINGFUL</h2>
           <p class="sub sub-light">HAVE AN IDEA, A PROJECT OR A CONVERSATION IN MIND?</p>
           <p>I'm always open to learning, collaborating and creating. Reach out and let's talk.</p>
-          <p>Contact: [debangsuchakraborty382@gmail.com] · [Instagram ID:- luxury_realtor21].</p>
+          <p>Contact: debangsuchakraborty382@gmail.com</p>
           <div class="actions">
             <a class="btn" href="mailto:debangsuchakraborty382@gmail.com">debangsuchakraborty382@gmail.com</a>
-            <a class="btn-outline" href="https://www.instagram.com/luxury_realtor21/" target="_blank" rel="noopener noreferrer">MY INSTAGRAM</a>
           </div>
         </div>
       </section>
@@ -213,16 +278,16 @@
       <section id="faqs" class="cream">
         <div class="wrap">
           <h2>FAQS</h2>
-          <div class="faq-item"><strong>Q1. Who are you and what do you do?</strong><p>I'm Debangsu Chakraborty, a Class 11 student from Jamshedpur. I work in video editing, graphic design, photo retouching, 3D modelling and YouTube content strategy, and I'm also exploring programming and technology.</p></div>
-          <div class="faq-item"><strong>Q2. Are you a student or a professional?</strong><p>Both. I'm a student first, studying Science (PCMC) at Valley View School and preparing for JEE Main. I do creative work alongside my studies and I'm still learning and growing.</p></div>
+          <div class="faq-item"><strong>Q1. Who are you and what do you do?</strong><p>I'm Debangsu Chakraborty, a student from Jamshedpur (Class 11, 2026–27). I work in video editing, graphic design, photo retouching, 3D modelling and YouTube content strategy, and I'm also exploring programming and technology.</p></div>
+          <div class="faq-item"><strong>Q2. Are you a student or a professional?</strong><p>Both. I'm a student first, studying Science (PCMC) at Valley View School (2026–27) and preparing for JEE Main. I do creative work alongside my studies and I'm still learning and growing.</p></div>
           <div class="faq-item"><strong>Q3. What kind of projects do you take on?</strong><p>Video editing, thumbnails, channel branding, graphic design, photo editing and retouching, and 3D visuals. If you have a different idea, send it and I'll tell you honestly whether I can do it well.</p></div>
           <div class="faq-item"><strong>Q4. Are you available for projects right now?</strong><p>Yes, I take on a limited number of projects around my studies. Because I'm balancing school, I prefer clear timelines.</p></div>
           <div class="faq-item"><strong>Q5. How do you work with clients and creators?</strong><p>I follow a five-stage workflow: understanding the idea, creating, refining, delivering, and then learning from the result. I keep communication clear so you always know where the project stands.</p></div>
           <div class="faq-item"><strong>Q6. What is NOVO PRODUCTION?</strong><p>It's my creative venture, where I bring my editing, design and multimedia work together. It's one part of my journey, not all of it.</p></div>
           <div class="faq-item"><strong>Q7. What tools do you use?</strong><p>Blender for 3D and the video and photo software. I'm also exploring new software as I learn.</p></div>
-          <div class="faq-item"><strong>Q8. What are you learning right now?</strong><p>Programming and software development, alongside advanced 3D, design and my school subjects. I like understanding how digital tools work, not only using them.</p></div>
+          <div class="faq-item"><strong>Q8. What are you learning (as of 2026)?</strong><p>Programming and software development, alongside advanced 3D, design and my school subjects. I like understanding how digital tools work, not only using them.</p></div>
           <div class="faq-item"><strong>Q9. What do you want to do in the future?</strong><p>I want to keep building my technical and creative skills, and eventually build useful digital products that combine creativity with technology. That's my goal, and I'm still working toward it.</p></div>
-          <div class="faq-item"><strong>Q10. How can I contact you?</strong><p>Use the contact form or email me at [debangsuchakraborty382@gmail.com]. For privacy, I don't share my address or personal phone number publicly.</p></div>
+          <div class="faq-item"><strong>Q10. How can I contact you?</strong><p>Use the contact form or email me at debangsuchakraborty382@gmail.com.</p></div>
           <div class="thanks">
             <p class="thanks-big">Thank you</p>
             <p>Thanks for visiting my journey. Let's create something meaningful.</p>
@@ -232,7 +297,8 @@
 
       <div class="foot-bar">
         <div class="wrap">
-          <a href="/">Full version</a> · Terms of Service · Privacy Policy
+          <a href="/?quality=medium">Full version</a> · <a href="/?quality=medium">Medium</a> · <a href="/?quality=low">Low</a> · Terms of Service · Privacy Policy
+          <p style="margin:.6rem 0 0;font:400 .76rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace">Last updated: December 2026</p>
         </div>
       </div>
     </footer>

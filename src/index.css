@@ -401,29 +401,48 @@
   contain-intrinsic-size: 1px 640px;
 }
 
-/* Adaptive quality overrides: remove costly blurs, backdrop filters & heavy glows on lite/medium */
-html[data-quality='lite'] {
+/* Adaptive quality overrides: remove costly blurs, backdrop filters & heavy glows on low/medium */
+html[data-quality='low'],
+html[data-quality='verylow'] {
   scroll-behavior: auto;
 }
 
-html[data-quality='lite'] .animate-marquee,
-html[data-quality='lite'] .discipline-caret {
+html[data-quality='low'] .animate-marquee,
+html[data-quality='low'] .discipline-caret,
+html[data-quality='verylow'] .animate-marquee,
+html[data-quality='verylow'] .discipline-caret {
   animation: none;
 }
 
-html[data-quality='lite'] [class*='backdrop-blur'],
-html[data-quality='medium'] [class*='backdrop-blur'] {
+html[data-quality='low'] [class*='backdrop-blur'],
+html[data-quality='medium'] [class*='backdrop-blur'],
+html[data-quality='verylow'] [class*='backdrop-blur'] {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
 
-html[data-quality='lite'] [class*='shadow-['],
-html[data-quality='lite'] .shadow-lg,
-html[data-quality='lite'] .shadow-xl {
+html[data-quality='low'] [class*='shadow-['],
+html[data-quality='low'] .shadow-lg,
+html[data-quality='low'] .shadow-xl,
+html[data-quality='medium'] [class*='shadow-['],
+html[data-quality='medium'] .shadow-lg,
+html[data-quality='medium'] .shadow-xl {
   box-shadow: none !important;
 }
 
-html[data-quality='lite'] .will-change-transform {
+html[data-quality='low'] .will-change-transform,
+html[data-quality='verylow'] .will-change-transform {
   will-change: auto;
+}
+
+html[data-quality='low'] .reveal,
+html[data-quality='verylow'] .reveal {
+  transition: opacity 220ms ease-out;
+  transform: none;
+}
+
+html[data-quality='low'] .reveal-visible,
+html[data-quality='verylow'] .reveal-visible {
+  transform: none;
 }
 

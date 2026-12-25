@@ -437,7 +437,7 @@ export function RenderCarouselCard({
               <img
                 src={currentPhoto.origSrc}
                 alt={currentPhoto.title}
-                loading={previewIndex === 0 ? 'eager' : 'lazy'}
+                loading="lazy"
                 decoding="async"
                 className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
               />
@@ -949,7 +949,7 @@ function SlidingGalleryModal({
                             src={photo.origSrc}
                             alt={photo.title}
                             draggable={false}
-                            loading={isNearViewport ? 'eager' : 'lazy'}
+                            loading="lazy"
                             decoding="async"
                             className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover/card:scale-[1.03]"
                           />
@@ -1075,6 +1075,8 @@ function SlidingGalleryModal({
                       src={`https://www.youtube-nocookie.com/embed/${featuredVideo.youtubeId}?autoplay=1&rel=0`}
                       title={featuredVideo.title}
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
+                      referrerPolicy="strict-origin-when-cross-origin"
                       allowFullScreen
                       className="h-full w-full border-0"
                     />

@@ -16,7 +16,8 @@ export function useParallax(rangePx = 22) {
     if (!node || typeof window === 'undefined') return;
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || getQualityTier() === 'lite' || rangePx === 0) return;
+    const tier = getQualityTier();
+    if (prefersReduced || tier === 'low' || tier === 'verylow' || rangePx === 0) return;
 
     let rafId = 0;
     const update = () => {
@@ -112,15 +113,15 @@ export function StoryImage({
 }
 
 /**
- * Architectural editorial plate illustrating Physics, Chemistry & Mathematics (PCM).
+ * Architectural editorial plate illustrating Physics, Chemistry, Mathematics & Computer Science (PCMC).
  * Pure geometric linework — adds cohesive visual storytelling without unrelated stock photos.
  */
 export function AcademicSciencePlate() {
   return (
     <figure className="relative overflow-hidden border border-rule bg-ink p-6 sm:p-8 lg:p-10 text-paper">
       <div className="mb-6 flex items-center justify-between border-b border-rule-dark pb-3 font-mono text-[11px] tracking-wide text-paper/65">
-        <span>Plate 01 · PCM</span>
-        <span className="text-amber-bright">Class 11 · JEE Main</span>
+        <span>Plate 01 · PCMC</span>
+        <span className="text-amber-bright">Class 11 (2026–27) · JEE Main</span>
       </div>
 
       <svg
@@ -217,7 +218,7 @@ export function AcademicSciencePlate() {
       </svg>
 
       <figcaption className="mt-5 border-t border-rule-dark pt-3 font-mono text-[11px] text-paper/60">
-        Jamshedpur · Valley View School · Science Stream (PCM)
+        Jamshedpur · Valley View School · Science Stream (PCMC)
       </figcaption>
     </figure>
   );

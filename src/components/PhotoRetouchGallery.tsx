@@ -14,6 +14,7 @@ import {
   MoveHorizontal,
   X,
 } from 'lucide-react';
+import {getQualityTier} from '../utils/quality';
 
 export interface RetouchPair {
   id: string;
@@ -256,9 +257,17 @@ function BeforeAfterSlider({
     >
       {/* Base Layer — RIGHT side: AFTER */}
       <img
-        src={compact ? pair.afterThumbSrc : pair.afterSrc}
+        src={
+          compact
+            ? pair.afterThumbSrc
+            : getQualityTier() === 'medium'
+              ? pair.afterSrc.replace(/\.webp$/, '-mid.webp')
+              : pair.afterSrc
+        }
         alt={`${pair.title} — After retouch`}
         draggable={false}
+        loading={compact ? 'lazy' : 'eager'}
+        decoding="async"
         style={{objectPosition: objectPos}}
         className={`pointer-events-none block ${imgFitClass}`}
       />
@@ -269,9 +278,17 @@ function BeforeAfterSlider({
         style={{clipPath: `inset(0 ${100 - position}% 0 0)`}}
       >
         <img
-          src={compact ? pair.beforeThumbSrc : pair.beforeSrc}
+          src={
+            compact
+              ? pair.beforeThumbSrc
+              : getQualityTier() === 'medium'
+                ? pair.beforeSrc.replace(/\.webp$/, '-mid.webp')
+                : pair.beforeSrc
+          }
           alt={`${pair.title} — Before retouch`}
           draggable={false}
+          loading={compact ? 'lazy' : 'eager'}
+          decoding="async"
           style={{objectPosition: objectPos}}
           className={`pointer-events-none block ${imgFitClass}`}
         />

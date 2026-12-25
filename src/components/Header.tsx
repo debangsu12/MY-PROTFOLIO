@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
 import {Menu, X} from 'lucide-react';
+import {QualityControl, SlowPageNotice} from './QualityControl';
 
 const NAV_LINKS = [
   {href: '#identity', label: 'Identity'},
@@ -39,12 +40,21 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-rule/80 bg-paper">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6 lg:gap-8 lg:px-10">
-        {/* Zone 1: Single text element wordmark */}
+        {/* Zone 1: Logo + single text element wordmark */}
         <a
           href="#top"
-          className="font-display text-base font-semibold tracking-tight text-ink whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-accent"
+          className="inline-flex items-center gap-2 font-display text-base font-semibold tracking-tight text-ink whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-accent"
         >
-          Debangsu Chakraborty
+          <img
+            src="/logo-96.webp"
+            srcSet="/logo-96.webp 1x, /logo-192.webp 2x"
+            alt=""
+            width={32}
+            height={32}
+            loading="eager"
+            className="h-7 w-7 shrink-0 sm:h-8 sm:w-8"
+          />
+          <span>Debangsu Chakraborty</span>
         </a>
 
         {/* Zone 2: 5 concise single-line text navigation links */}
@@ -60,14 +70,9 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Zone 3: Light version link + primary action button */}
+        {/* Zone 3: Quality selector + primary action button */}
         <div className="flex items-center gap-3 shrink-0">
-          <a
-            href="/lite.html"
-            className="hidden sm:inline-flex items-center text-[11px] font-mono tracking-wide text-slate-muted underline decoration-rule underline-offset-4 whitespace-nowrap shrink-0 transition-colors hover:text-ink hover:decoration-amber-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-accent"
-          >
-            Light version
-          </a>
+          <QualityControl id="quality-select-header" compact className="hidden sm:inline-flex" />
           <a
             href="#contact"
             className="hidden sm:inline-flex items-center justify-center bg-ink px-4 py-2 text-xs font-medium tracking-wide text-paper whitespace-nowrap shrink-0 transition-colors hover:bg-amber-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-accent"
@@ -111,13 +116,9 @@ export function Header() {
                 {link.label}
               </a>
             ))}
-            <a
-              href="/lite.html"
-              onClick={() => setMobileOpen(false)}
-              className="py-3 text-sm font-medium text-slate-muted transition-colors hover:text-amber-accent"
-            >
-              Light version
-            </a>
+            <div className="py-3">
+              <QualityControl id="quality-select-mobile" />
+            </div>
             <a
               href="#contact"
               onClick={() => setMobileOpen(false)}
@@ -128,6 +129,8 @@ export function Header() {
           </div>
         </nav>
       )}
+
+      <SlowPageNotice />
     </header>
   );
 }

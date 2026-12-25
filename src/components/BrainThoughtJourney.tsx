@@ -181,7 +181,9 @@ interface SparkData {
 
 function generateBrainGraph(isCompact: boolean) {
   const rng = mulberry32(421987);
-  const targetNodes = isCompact ? 68 : 132;
+  const isMedium = getQualityTier() === 'medium';
+  const baseNodes = isCompact ? 68 : 132;
+  const targetNodes = isMedium ? Math.round(baseNodes * 0.5) : baseNodes;
   const minDist = isCompact ? 0.14 : 0.095;
   const nodes: NodeData[] = [];
 

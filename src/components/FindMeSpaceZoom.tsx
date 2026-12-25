@@ -168,7 +168,8 @@ interface ShootingStar {
 
 function createStarfield(isCompact: boolean) {
   const rng = mulberry32(22808620);
-  const count = isCompact ? 260 : 660;
+  const baseCount = isCompact ? 260 : 660;
+  const count = getQualityTier() === 'medium' ? Math.round(baseCount * 0.5) : baseCount;
   const starColors = ['#f8f7f2', '#ffe9be', '#b8d8ff', '#e8d7ff', '#c6f6ee'];
   const stars: Star[] = [];
   for (let i = 0; i < count; i++) {

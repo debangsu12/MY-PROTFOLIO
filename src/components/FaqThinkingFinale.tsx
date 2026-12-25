@@ -22,7 +22,7 @@ const FAQS: FaqItem[] = [
     id: 'q1',
     num: 'Q1',
     q: 'Q1. Who are you and what do you do?',
-    a: "I'm Debangsu Chakraborty, a Class 11 student from Jamshedpur. I work in video editing, graphic design, photo retouching, 3D modelling and YouTube content strategy, and I'm also exploring programming and technology.",
+    a: "I'm Debangsu Chakraborty, a student from Jamshedpur (Class 11, 2026–27). I work in video editing, graphic design, photo retouching, 3D modelling and YouTube content strategy, and I'm also exploring programming and technology.",
     accent: '#c94a38',
     x: 15,
     y: 12,
@@ -34,7 +34,7 @@ const FAQS: FaqItem[] = [
     id: 'q2',
     num: 'Q2',
     q: 'Q2. Are you a student or a professional?',
-    a: "Both. I'm a student first, studying Science (PCMC) at Valley View School and preparing for JEE Main. I do creative work alongside my studies and I'm still learning and growing.",
+    a: "Both. I'm a student first, studying Science (PCMC) at Valley View School (2026–27) and preparing for JEE Main. I do creative work alongside my studies and I'm still learning and growing.",
     accent: '#4349a8',
     x: 11,
     y: 34,
@@ -105,7 +105,7 @@ const FAQS: FaqItem[] = [
   {
     id: 'q8',
     num: 'Q8',
-    q: 'Q8. What are you learning right now?',
+    q: 'Q8. What are you learning (as of 2026)?',
     a: 'Programming and software development, alongside advanced 3D, design and my school subjects. I like understanding how digital tools work, not only using them.',
     accent: '#4349a8',
     x: 84,
@@ -498,7 +498,8 @@ export function FaqThinkingFinale() {
 
     burstRef.current = (rx: number, ry: number) => {
       if (prefersReduced) return;
-      const count = isCompact ? 5 : 9;
+      const baseCount = isCompact ? 5 : 9;
+      const count = getQualityTier() === 'medium' ? Math.max(3, Math.round(baseCount * 0.5)) : baseCount;
       for (let i = 0; i < count; i++) {
         const a = (i / count) * Math.PI * 2 + Math.random() * 0.4;
         const spd = 65 + Math.random() * 90;
@@ -668,7 +669,8 @@ export function FaqThinkingFinale() {
     const explode = (x: number, y: number, color: string, isGround = false) => {
       const maxSparks = isCompact ? 160 : 380;
       if (sparks.length > maxSparks) return;
-      const count = isGround ? (isCompact ? 14 : 24) : isCompact ? 28 : 54;
+      const baseCount = isGround ? (isCompact ? 14 : 24) : isCompact ? 28 : 54;
+      const count = getQualityTier() === 'medium' ? Math.max(8, Math.round(baseCount * 0.5)) : baseCount;
       flashes.push({x, y, r: isGround ? 28 : 48, life: 0, maxLife: 0.28, color});
       for (let i = 0; i < count; i++) {
         const ang = isGround
