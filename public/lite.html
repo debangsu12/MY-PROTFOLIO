@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Debangsu Chakraborty — The World Behind My Creative Mind (Light)</title>
+    <link rel="canonical" href="https://debangsu-portfolio.web.app/" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
@@ -27,7 +28,8 @@
       .topbar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem}
       .topbar a{color:#E5A243;text-decoration:none;font-weight:600}
       .topbar a:hover,.topbar a:focus{text-decoration:underline}
-      .brand{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap}
+      .brand{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;max-width:100%;min-width:0}
+      .brand span{min-width:0;overflow:hidden;text-overflow:ellipsis}
       .brand-logo{width:28px;height:28px;display:block;flex-shrink:0}
       @media (min-width:640px){.brand-logo{width:32px;height:32px}}
       .nav-links{display:flex;flex-wrap:wrap;gap:.85rem}
@@ -43,13 +45,13 @@
       .sub-light{color:#E5A243}
       .hero-box{margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid #252A34}
       .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem}
-      .btn{display:inline-block;padding:.62rem 1.05rem;font-size:.82rem;font-weight:600;text-decoration:none;background:#B86F18;color:#0F1115;border:1px solid #B86F18}
-      .btn-outline{display:inline-block;padding:.62rem 1.05rem;font-size:.82rem;font-weight:600;text-decoration:none;background:transparent;color:#F7F7F5;border:1px solid rgba(247,247,245,.4)}
+      .btn{display:inline-block;max-width:100%;padding:.62rem 1.05rem;font-size:.82rem;font-weight:600;text-decoration:none;background:#B86F18;color:#0F1115;border:1px solid #B86F18;overflow-wrap:anywhere}
+      .btn-outline{display:inline-block;max-width:100%;padding:.62rem 1.05rem;font-size:.82rem;font-weight:600;text-decoration:none;background:transparent;color:#F7F7F5;border:1px solid rgba(247,247,245,.4);overflow-wrap:anywhere}
       section{padding:2.5rem 0;border-bottom:1px solid #DEDED8}
       .warm{background:#EFEFE9}
       .dark{background:#0F1115;color:#F7F7F5;border-bottom-color:#252A34}
       .cream{background:#FAF3E6}
-      p{margin:.75rem 0;max-width:68ch}
+      p{margin:.75rem 0;max-width:68ch;overflow-wrap:anywhere}
       .band{background:#EFEFE9;border-bottom:1px solid #DEDED8;padding:.85rem 0;text-align:center;font-family:Georgia,serif;font-style:italic;color:#525866}
       .list{margin:.85rem 0;padding-left:1.25rem}
       .list li{margin:.4rem 0}
@@ -65,7 +67,7 @@
       .portrait-row{display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid #DEDED8}
       .portrait{width:140px;height:140px;border-radius:9999px;object-fit:cover;object-position:top;border:1px solid #DEDED8;background:#141414;flex-shrink:0}
       blockquote{margin:1.5rem 0 0;padding:.6rem 0 .6rem 1rem;border-left:3px solid #B86F18;font-weight:600;letter-spacing:.02em}
-      .faq-item{border-left:3px solid #B86F18;background:#FFFFFF;padding:.9rem 1rem;margin:.85rem 0;border-top:1px solid #E1D5C2;border-right:1px solid #E1D5C2;border-bottom:1px solid #E1D5C2}
+      .faq-item{border-left:3px solid #B86F18;background:#FFFFFF;padding:.9rem 1rem;margin:.85rem 0;border-top:1px solid #E1D5C2;border-right:1px solid #E1D5C2;border-bottom:1px solid #E1D5C2;overflow-wrap:anywhere}
       .faq-item strong{display:block;color:#0F1115;margin-bottom:.3rem}
       .faq-item p{margin:0;color:#504339}
       .dark a{color:#E5A243}

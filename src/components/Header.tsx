@@ -39,11 +39,11 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-rule/80 bg-paper">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6 lg:gap-8 lg:px-10">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:gap-6 lg:px-8 xl:gap-8 xl:px-10">
         {/* Zone 1: Logo + single text element wordmark */}
         <a
           href="#top"
-          className="inline-flex items-center gap-2 font-display text-base font-semibold tracking-tight text-ink whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-accent"
+          className="inline-flex min-w-0 items-center gap-2 font-display text-base font-semibold tracking-tight text-ink whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-accent"
         >
           <img
             src="/logo-96.webp"
@@ -54,11 +54,11 @@ export function Header() {
             loading="eager"
             className="h-7 w-7 shrink-0 sm:h-8 sm:w-8"
           />
-          <span>Debangsu Chakraborty</span>
+          <span className="min-w-0 truncate">Debangsu Chakraborty</span>
         </a>
 
         {/* Zone 2: 5 concise single-line text navigation links */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-muted">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-slate-muted">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -72,10 +72,12 @@ export function Header() {
 
         {/* Zone 3: Quality selector + primary action button */}
         <div className="flex items-center gap-3 shrink-0">
-          <QualityControl id="quality-select-header" compact className="hidden sm:inline-flex" />
+          <div className="hidden sm:block">
+            <QualityControl id="quality-select-header" compact />
+          </div>
           <a
             href="#contact"
-            className="hidden sm:inline-flex items-center justify-center bg-ink px-4 py-2 text-xs font-medium tracking-wide text-paper whitespace-nowrap shrink-0 transition-colors hover:bg-amber-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-accent"
+            className="hidden lg:inline-flex items-center justify-center bg-ink px-4 py-2 text-xs font-medium tracking-wide text-paper whitespace-nowrap shrink-0 transition-colors hover:bg-amber-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-accent"
           >
             Get in Touch
           </a>
@@ -84,7 +86,7 @@ export function Header() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center text-ink md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-accent"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center text-ink lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-accent"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -103,7 +105,7 @@ export function Header() {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-rule bg-paper px-6 py-4 md:hidden"
+          className="border-t border-rule bg-paper px-6 py-4 lg:hidden"
         >
           <div className="flex flex-col divide-y divide-rule/70">
             {NAV_LINKS.map((link) => (
