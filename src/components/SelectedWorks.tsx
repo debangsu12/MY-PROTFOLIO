@@ -310,14 +310,6 @@ export function SelectedWorks({onInspectMedia}: SelectedWorksProps) {
               Added items save locally in your browser.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => openAddModalFor(filter === 'All' ? 'Video Editing' : filter)}
-            className="inline-flex items-center gap-2 bg-ink px-4 py-2.5 text-xs font-semibold tracking-wide text-paper whitespace-nowrap shrink-0 transition-colors hover:bg-amber-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-accent"
-          >
-            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Add Work</span>
-          </button>
         </div>
 
         {/* Interactive filter bar (functional segmented buttons) */}
