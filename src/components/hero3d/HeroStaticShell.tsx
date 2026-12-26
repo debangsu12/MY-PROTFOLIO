@@ -1,11 +1,16 @@
 import {ArrowDown, ArrowDownRight, ArrowUpRight} from 'lucide-react';
 import {PORTFOLIO_TEXT} from '../../data/portfolioContent';
+import {useQualityTier} from '../../utils/quality';
+import {HeroTitleBlock} from './HeroTitleBlock';
 
 /**
  * Lightweight, zero-WebGL Hero rendered immediately on first paint and kept
  * permanently on the "lite" quality tier (identical copy, colors, and layout).
  */
 export function HeroStaticShell() {
+  const tier = useQualityTier();
+  const pulseBall = tier === 'medium';
+
   return (
     <section
       id="top"
@@ -15,7 +20,9 @@ export function HeroStaticShell() {
       {/* Subtle geometric crystal centerpiece (pure CSS + crisp vector, zero JS loop) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[-12%] top-1/2 h-[340px] w-[340px] -translate-y-1/2 sm:h-[460px] sm:w-[460px] lg:right-[6%] lg:h-[520px] lg:w-[520px]"
+        className={`pointer-events-none absolute bottom-[-28px] left-1/2 h-[290px] w-[290px] -translate-x-1/2 sm:bottom-[-12px] sm:h-[380px] sm:w-[380px] lg:bottom-auto lg:left-auto lg:right-[4%] lg:top-1/2 lg:h-[520px] lg:w-[520px] lg:translate-x-0 lg:-translate-y-1/2 ${
+          pulseBall ? 'hero-static-ball-pulse' : ''
+        }`}
       >
         <div
           className="h-full w-full rounded-full opacity-55"
@@ -51,29 +58,29 @@ export function HeroStaticShell() {
         </svg>
       </div>
 
-      {/* Subtle warm vignette */}
+      {/* Subtle warm vignette keeping text legible on phones and laptops */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 lg:hidden"
         style={{
           background:
-            'radial-gradient(circle at 20% 25%, rgba(229,162,67,0.07), transparent 55%), linear-gradient(90deg, rgba(11,11,11,0.92) 0%, rgba(11,11,11,0.62) 55%, rgba(11,11,11,0.35) 100%)',
+            'radial-gradient(circle at 20% 20%, rgba(229,162,67,0.08), transparent 55%), linear-gradient(180deg, rgba(11,11,11,0.92) 0%, rgba(11,11,11,0.72) 52%, rgba(11,11,11,0.22) 100%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden lg:block"
+        style={{
+          background:
+            'radial-gradient(circle at 20% 25%, rgba(229,162,67,0.07), transparent 55%), linear-gradient(90deg, rgba(11,11,11,0.92) 0%, rgba(11,11,11,0.62) 52%, rgba(11,11,11,0.24) 100%)',
         }}
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
-        <div className="max-w-xl">
-          <p className="font-mono text-xs tracking-[0.14em] text-amber-bright uppercase">
-            Debangsu Chakraborty · Jamshedpur
-          </p>
-          <h1 className="mt-4 text-balance font-display text-4xl font-semibold leading-[1.06] tracking-[-0.025em] text-paper sm:text-5xl lg:text-[3.65rem]">
-            {PORTFOLIO_TEXT.hero.title}
-          </h1>
-          <p className="mt-4 font-serif text-xl italic text-paper/82 sm:text-2xl">
-            {PORTFOLIO_TEXT.hero.subtitle}
-          </p>
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-56 pt-12 sm:px-6 sm:pb-64 sm:pt-16 lg:px-10 lg:py-24">
+        <div className="max-w-[34rem] xl:max-w-[38rem]">
+          <HeroTitleBlock />
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
             <a
               href="#works"
               className="inline-flex items-center gap-2 bg-amber-accent px-5 py-3 text-xs font-semibold tracking-wide text-ink transition-colors hover:bg-amber-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-bright"

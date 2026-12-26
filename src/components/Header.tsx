@@ -39,11 +39,11 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-rule/80 bg-paper">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:gap-6 lg:px-8 xl:gap-8 xl:px-10">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:gap-3 lg:px-5 xl:gap-8 xl:px-10">
         {/* Zone 1: Logo + single text element wordmark */}
         <a
           href="#top"
-          className="inline-flex min-w-0 items-center gap-2 font-display text-base font-semibold tracking-tight text-ink whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-accent"
+          className="inline-flex min-w-0 items-center gap-2 font-display text-[15px] xl:text-base font-semibold tracking-tight text-ink whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-accent"
         >
           <img
             src="/logo-96.webp"
@@ -58,7 +58,7 @@ export function Header() {
         </a>
 
         {/* Zone 2: 5 concise single-line text navigation links */}
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-slate-muted">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-3.5 xl:gap-6 text-[13px] xl:text-sm font-medium text-slate-muted">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -71,7 +71,7 @@ export function Header() {
         </nav>
 
         {/* Zone 3: Quality selector + primary action button */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 xl:gap-3 shrink-0">
           <div className="hidden sm:block">
             <QualityControl id="quality-select-header" compact />
           </div>

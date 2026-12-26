@@ -49,6 +49,9 @@ const AcademicJourneyExperience = lazy(() =>
     default: m.AcademicJourneyExperience,
   })),
 );
+const AchievementsSection = lazy(() =>
+  import('./components/AchievementsSection').then((m) => ({default: m.AchievementsSection})),
+);
 const FindMeSpaceZoom = lazy(() =>
   import('./components/FindMeSpaceZoom').then((m) => ({default: m.FindMeSpaceZoom})),
 );
@@ -267,7 +270,7 @@ export default function App() {
           )}
         </section>
 
-        {/* Chapter 6: My Academic Journey (Pages 10–11) */}
+        {/* Chapter 6: My Academic Journey (Pages 10–11) + My Achievements */}
         <section id="academics" className="cv-auto border-b border-rule bg-[#faf5ec] scroll-mt-16">
           {isLow ? (
             <LiteAcademicJourneyExperience />
@@ -276,6 +279,20 @@ export default function App() {
               <AcademicJourneyExperience />
             </LazySection>
           )}
+          <LazySection
+            minHeight="360px"
+            fallback={
+              <div id="achievements" className="border-t border-[#2a201a]/12 bg-[#faf5ec] px-6 py-20 lg:px-10">
+                <div className="mx-auto max-w-6xl">
+                  <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#2a201a]">
+                    My Achievements
+                  </h3>
+                </div>
+              </div>
+            }
+          >
+            <AchievementsSection />
+          </LazySection>
         </section>
 
         {/* Chapter 7: The Mindset Behind My Work (Page 12) */}

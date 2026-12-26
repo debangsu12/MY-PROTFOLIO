@@ -8,6 +8,7 @@ import {ArrowDown, ArrowDownRight, ArrowUpRight} from 'lucide-react';
 import {PORTFOLIO_TEXT} from '../../data/portfolioContent';
 import {getCappedDpr, getQualityTier} from '../../utils/quality';
 import {buildGeodesicSphere} from './buildGeodesicSphere';
+import {HeroTitleBlock} from './HeroTitleBlock';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -69,6 +70,7 @@ export function Hero3DExperience() {
   const introTextRef = useRef<HTMLDivElement>(null);
   const revealHeadingRef = useRef<HTMLDivElement>(null);
   const scrollHintRef = useRef<HTMLDivElement>(null);
+  const spotlightRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -189,16 +191,45 @@ export function Hero3DExperience() {
       progress: 0,
       pointerX: 0,
       pointerY: 0,
+      pointerClientX: width * 0.65,
+      pointerClientY: height * 0.45,
       smoothPointerX: 0,
       smoothPointerY: 0,
+      smoothSpotX: width * 0.65,
+      smoothSpotY: height * 0.45,
+      worldPulseAt: -1,
     };
 
+    const isFinePointer = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches ?? false;
     const handlePointerMove = (e: PointerEvent) => {
-      if (isCompact) return;
-      state.pointerX = (e.clientX / window.innerWidth) * 2 - 1;
-      state.pointerY = (e.clientY / window.innerHeight) * 2 - 1;
+      if (isCompact || !isFinePointer) return;
+      state.pointerX = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+      state.pointerY = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+      const rect = section.getBoundingClientRect();
+      state.pointerClientX = e.clientX - rect.left;
+      state.pointerClientY = e.clientY - rect.top;
     };
     window.addEventListener('pointermove', handlePointerMove, {passive: true});
+
+    const handleWorldPulse = () => {
+      if (!prefersReduced) {
+        state.worldPulseAt = performance.now();
+      }
+    };
+    window.addEventListener('hero-world-pulse', handleWorldPulse);
+
+    // Cache headline letter spans once for scrubbed scroll-away drift (High only)
+    let driftNodes: Array<{el: HTMLElement; dx: number; dy: number; rot: number}> = [];
+    const collectDriftNodes = () => {
+      driftNodes = Array.from(section.querySelectorAll<HTMLElement>('[data-hero-drift]')).map((el) => ({
+        el,
+        dx: Number(el.dataset.driftX || 0),
+        dy: Number(el.dataset.driftY || 0),
+        rot: Number(el.dataset.driftRot || 0),
+      }));
+    };
+    collectDriftNodes();
+    const driftCollectTimer = window.setTimeout(collectDriftNodes, 120);
 
     // GSAP ScrollTrigger (100% reversible scrubbed timeline)
     const trigger = ScrollTrigger.create({
@@ -211,6 +242,10 @@ export function Hero3DExperience() {
         state.targetProgress = self.progress;
       },
     });
+    const refreshTimer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+      state.targetProgress = trigger.progress;
+    }, 100);
 
     // Debounced resize handler
     let resizeTimer = 0;
@@ -226,13 +261,35 @@ export function Hero3DExperience() {
     window.addEventListener('resize', handleResize);
 
     // Update all DOM overlays & 3D scene deterministically from progress p in [0, 1]
-    const applyState = (p: number, elapsed: number) => {
+    const applyState = (p: number, elapsed: number, nowMs: number) => {
       // 1. Initial Hero Left Copy (visible at rest, gently fades out on scroll down)
       const introFade = 1 - smoothstep(0.06, 0.34, p);
       if (introTextRef.current) {
         introTextRef.current.style.opacity = introFade.toFixed(3);
-        introTextRef.current.style.transform = `translate3d(0, ${(-p * 90).toFixed(1)}px, 0)`;
+        introTextRef.current.style.transform = `translate3d(0, ${(-p * 78).toFixed(1)}px, 0)`;
         introTextRef.current.style.pointerEvents = introFade > 0.2 ? 'auto' : 'none';
+      }
+
+      // 1b. Scrubbed scroll-away drift on headline letters (High only, compositor-only)
+      const driftT = prefersReduced || tier !== 'high' ? 0 : smoothstep(0.015, 0.32, p);
+      if (driftNodes.length > 0) {
+        for (let i = 0; i < driftNodes.length; i++) {
+          const item = driftNodes[i];
+          if (driftT > 0.001) {
+            item.el.style.transform = `translate3d(${(item.dx * driftT).toFixed(1)}px, ${(item.dy * driftT).toFixed(1)}px, 0) rotate(${(item.rot * driftT).toFixed(1)}deg)`;
+            item.el.style.opacity = (1 - driftT * 0.92).toFixed(3);
+          } else if (item.el.style.transform || item.el.style.opacity) {
+            item.el.style.transform = '';
+            item.el.style.opacity = '';
+          }
+        }
+      }
+
+      // 1c. Cursor-following soft amber spotlight (desktop High only, transform-only)
+      if (spotlightRef.current && tier === 'high' && !prefersReduced && !isCompact && isFinePointer) {
+        const spotAlpha = Math.max(0, 1 - p * 3.2);
+        spotlightRef.current.style.opacity = spotAlpha.toFixed(3);
+        spotlightRef.current.style.transform = `translate3d(${(state.smoothSpotX - 260).toFixed(1)}px, ${(state.smoothSpotY - 260).toFixed(1)}px, 0)`;
       }
 
       // 2. Scroll Cue fades away promptly once user begins scrolling
@@ -252,7 +309,17 @@ export function Hero3DExperience() {
         revealHeadingRef.current.style.pointerEvents = textEased > 0.5 ? 'auto' : 'none';
       }
 
-      // 4. Curved Roll & Gravity Bounce Path
+      // 4. Curved Roll & Gravity Bounce Path + synchronized WORLD opening pulse
+      let worldPulse = 0;
+      if (state.worldPulseAt > 0 && !prefersReduced) {
+        const pulseSec = (nowMs - state.worldPulseAt) / 1000;
+        if (pulseSec >= 0 && pulseSec < 0.95) {
+          worldPulse = Math.sin((pulseSec / 0.95) * Math.PI);
+        } else if (pulseSec >= 0.95) {
+          state.worldPulseAt = -1;
+        }
+      }
+
       const rollT = Math.max(0, Math.min(1, p / 0.50));
       const {heightNorm, impact} = sampleBounceCurve(rollT);
       const floorY = isCompact ? -1.85 : -1.52;
@@ -260,17 +327,19 @@ export function Hero3DExperience() {
 
       const curveEaseX = smoothstep(0.0, 0.88, rollT);
       const arcSwirlX = Math.sin(rollT * Math.PI) * (isCompact ? 0.35 : -0.32);
-      const posX = rightAnchorX * (1 - curveEaseX) + arcSwirlX;
+      const ballParaX = !isCompact && tier === 'high' && !prefersReduced ? state.smoothPointerX * 0.16 * (1 - rollT) : 0;
+      const ballParaY = !isCompact && tier === 'high' && !prefersReduced ? state.smoothPointerY * -0.1 * (1 - rollT) : 0;
+      const posX = rightAnchorX * (1 - curveEaseX) + arcSwirlX + ballParaX;
 
       const idleFloat = prefersReduced ? 0 : Math.sin(elapsed * 1.15) * 0.075 * (1 - rollT);
       const mobileStartOffset = isCompact ? -0.82 * (1 - curveEaseX) : 0;
-      const posY = floorY + heightNorm * bounceAmplitude + idleFloat + mobileStartOffset;
+      const posY = floorY + heightNorm * bounceAmplitude + idleFloat + mobileStartOffset + ballParaY;
       const posZ = Math.sin(rollT * Math.PI) * 0.52;
 
-      // Subtle squash & stretch at bounce impact frames
+      // Subtle squash & stretch at bounce impact frames + gentle WORLD pulse
       const squashY = 1 - impact * 0.105;
       const stretchXZ = 1 + impact * 0.06;
-      const scaleShatterBoost = 1 + smoothstep(0.46, 0.90, p) * 0.16;
+      const scaleShatterBoost = 1 + smoothstep(0.46, 0.90, p) * 0.16 + worldPulse * 0.055;
 
       assembly.root.position.set(posX, posY, posZ);
       assembly.root.scale.set(
@@ -405,11 +474,26 @@ export function Hero3DExperience() {
       assembly.dustMesh.instanceMatrix.needsUpdate = true;
     };
 
-    // Frame pacing loop (afterDraw on software WebGL, 60fps rAF on GPU)
+    // Frame pacing loop (paused when hero is off-screen or tab is hidden)
     let frameId = 0;
     let disposed = false;
+    let loopRunning = false;
+    let inView = true;
     let lastTime = performance.now();
     const startTime = lastTime;
+
+    function scheduleNext() {
+      if (disposed || !inView || document.hidden) {
+        loopRunning = false;
+        return;
+      }
+      loopRunning = true;
+      if (isSoftwareGl) {
+        afterDraw(tick);
+      } else {
+        frameId = requestAnimationFrame(tick);
+      }
+    }
 
     function afterDraw(cb: () => void) {
       if (disposed) return;
@@ -434,6 +518,10 @@ export function Hero3DExperience() {
 
     function tick() {
       if (disposed) return;
+      if (!inView || document.hidden) {
+        loopRunning = false;
+        return;
+      }
       const now = performance.now();
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
@@ -444,43 +532,75 @@ export function Hero3DExperience() {
         state.progress = state.targetProgress;
         state.smoothPointerX = state.pointerX;
         state.smoothPointerY = state.pointerY;
+        state.smoothSpotX = state.pointerClientX;
+        state.smoothSpotY = state.pointerClientY;
       } else {
         state.progress = THREE.MathUtils.damp(state.progress, state.targetProgress, 9.5, dt);
-        state.smoothPointerX = THREE.MathUtils.damp(
-          state.smoothPointerX,
-          state.pointerX,
-          5.5,
-          dt
-        );
-        state.smoothPointerY = THREE.MathUtils.damp(
-          state.smoothPointerY,
-          state.pointerY,
-          5.5,
-          dt
-        );
+        state.smoothPointerX = THREE.MathUtils.damp(state.smoothPointerX, state.pointerX, 5.5, dt);
+        state.smoothPointerY = THREE.MathUtils.damp(state.smoothPointerY, state.pointerY, 5.5, dt);
+        state.smoothSpotX = THREE.MathUtils.damp(state.smoothSpotX, state.pointerClientX, 6.5, dt);
+        state.smoothSpotY = THREE.MathUtils.damp(state.smoothSpotY, state.pointerClientY, 6.5, dt);
       }
 
-      applyState(state.progress, elapsed);
+      applyState(state.progress, elapsed, now);
       renderer.render(scene, camera);
 
-      if (isSoftwareGl) {
-        afterDraw(tick);
-      } else {
-        frameId = requestAnimationFrame(tick);
-      }
+      scheduleNext();
     }
 
+    const resumeIfNeeded = () => {
+      if (!disposed && inView && !document.hidden && !loopRunning) {
+        lastTime = performance.now();
+        scheduleNext();
+      }
+    };
+
+    const observer =
+      typeof IntersectionObserver === 'function'
+        ? new IntersectionObserver(
+            (entries) => {
+              inView = entries.some((entry) => entry.isIntersecting);
+              if (inView) {
+                resumeIfNeeded();
+              } else {
+                cancelAnimationFrame(frameId);
+                window.clearTimeout(frameId);
+                loopRunning = false;
+              }
+            },
+            {threshold: 0.01},
+          )
+        : null;
+    observer?.observe(section);
+
+    const handleVisibility = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(frameId);
+        window.clearTimeout(frameId);
+        loopRunning = false;
+      } else {
+        resumeIfNeeded();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility, {passive: true});
+
     // Apply initial pose immediately and kick off loop
-    applyState(0, 0);
-    tick();
+    applyState(0, 0, startTime);
+    renderer.render(scene, camera);
+    scheduleNext();
 
     return () => {
       disposed = true;
       cancelAnimationFrame(frameId);
       window.clearTimeout(frameId);
       window.clearTimeout(resizeTimer);
+      window.clearTimeout(driftCollectTimer);
+      window.clearTimeout(refreshTimer);
+      observer?.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibility);
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('hero-world-pulse', handleWorldPulse);
       trigger.kill();
       assembly.dispose();
       envTex.dispose();
@@ -505,20 +625,43 @@ export function Hero3DExperience() {
           aria-hidden="true"
         />
 
-        {/* Layer 1: Initial Hero Left Copy (scrolls out gently) */}
-        <div className="pointer-events-none relative z-10 mx-auto flex h-full max-w-6xl items-center px-6 lg:px-10">
+        {/* Subtle readability scrim (does not hide or alter the crystal ball) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[5] lg:hidden"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(11,11,11,0.78) 0%, rgba(11,11,11,0.42) 44%, rgba(11,11,11,0) 72%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[5] hidden lg:block"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(11,11,11,0.76) 0%, rgba(11,11,11,0.34) 44%, rgba(11,11,11,0) 64%)',
+          }}
+        />
+
+        {/* Soft amber cursor spotlight (desktop High only, moved via transform) */}
+        <div
+          ref={spotlightRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 top-0 z-[6] hidden h-[520px] w-[520px] rounded-full opacity-0 lg:block"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(229,162,67,0.14) 0%, rgba(184,111,24,0.05) 38%, rgba(11,11,11,0) 70%)',
+          }}
+        />
+
+        {/* Layer 1: Initial Hero Left/Top Copy (crystal ball stays right on desktop, below on phones) */}
+        <div className="pointer-events-none relative z-10 mx-auto flex h-full max-w-6xl items-start px-5 pt-6 sm:px-6 sm:pt-12 lg:items-center lg:px-10 lg:pt-0">
           <div
             ref={introTextRef}
-            className="max-w-xl space-y-6 pb-20 lg:pb-0"
-            style={{willChange: 'transform, opacity'}}
+            className="max-w-[35rem] space-y-5 xl:max-w-[38rem] lg:space-y-6"
           >
-            <h1 className="text-balance font-display text-[clamp(2.35rem,4.6vw,4.1rem)] font-semibold leading-[1.05] tracking-[-0.025em] text-white">
-              {PORTFOLIO_TEXT.hero.title}
-            </h1>
-            <p className="max-w-lg font-serif text-2xl italic leading-snug text-[#D4AF37] sm:text-[1.8rem]">
-              {PORTFOLIO_TEXT.hero.subtitle}
-            </p>
-            <div className="flex flex-wrap items-center gap-6 border-t border-white/15 pt-7">
+            <HeroTitleBlock />
+            <div className="flex flex-wrap items-center gap-6 border-t border-white/15 pt-5 lg:pt-7">
               <a
                 href="#identity"
                 className="pointer-events-auto inline-flex items-center gap-2 bg-[#D4AF37] px-5 py-3 text-xs font-semibold tracking-wide text-[#0B0B0B] whitespace-nowrap shrink-0 transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
